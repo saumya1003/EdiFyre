@@ -1,0 +1,378 @@
+/* assets/css/style.css */
+
+/* --- 1. CSS Variables for Theming --- */
+:root {
+    /* Light Theme Defaults */
+    --primary-color: #007bff; /* Blue */
+    --text-color: #333;
+    --background-color: #f4f4f9;
+    --card-background: #ffffff;
+    --header-background: #007bff;
+    --footer-background: #333;
+    --border-color: #ddd;
+    --button-success: #28a745;
+    --button-hover: #218838;
+}
+
+.dark-mode {
+    /* Dark Theme Overrides */
+    --primary-color: #1abc9c; /* Teal/Cyan */
+    --text-color: #f0f0f0;
+    --background-color: #121212; /* Dark background */
+    --card-background: #1e1e1e; /* Darker card */
+    --header-background: #212121;
+    --footer-background: #1a1a1a;
+    --border-color: #444;
+    --button-success: #1abc9c;
+    --button-hover: #17a085;
+}
+
+
+/* --- 2. Global Reset and Base Styles --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: sans-serif;
+    line-height: 1.6;
+    
+    /* CRITICAL: Use CSS Variables */
+    background-color: var(--background-color); 
+    color: var(--text-color); 
+    transition: background-color 0.4s, color 0.4s;
+    
+    min-height: 100vh;
+}
+main {
+    padding-bottom: 70px;
+}
+
+/* --- 3. Page-Specific Backgrounds --- */
+.homepage, .auth-page, .dashboard-page {
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+}
+.homepage {
+    background-image: url('../images/bg_home.jpg');
+}
+.auth-page {
+    background-image: url('../images/bg_auth.jpg'); 
+}
+.dashboard-page {
+    background-image: url('../images/bg_dashboard.jpg');
+}
+
+/* Ensure content blocks are readable over backgrounds */
+.dashboard-page main section {
+    background: var(--card-background); /* Use the card variable */
+    opacity: 0.95; 
+    border-radius: 8px;
+    padding: 30px;
+    margin: 40px auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+
+/* --- 4. Header and Navigation --- */
+header {
+    background: var(--header-background);
+    color: var(--text-color);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(243, 226, 226, 0.1);
+}
+header h1 {
+    font-size: 1.5em;
+}
+header nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    margin-left: 15px;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+header nav a:hover {
+    color: var(--primary-color);
+}
+
+/* Theme Toggle Button Styling */
+#theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5em;
+    color: var(--text-color); /* Use text color variable */
+    transition: transform 0.3s;
+    margin-right: 15px;
+    padding: 5px;
+}
+#theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* --- 5. Form Styles (Login & Register) --- */
+form-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 25px;
+    /* Use variables, slightly transparent for auth pages */
+    background: rgba(var(--card-background), 0.9); 
+    border-radius: 8px;
+    box-shadow: 0 6px 15px rgba(238, 235, 235, 0.1);
+    color: var(--text-color);
+}
+/* Specific override for auth-page transparency */
+
+.auth-page .form-container {
+    background: rgba(60, 49, 49, 0.9);
+}
+.dark-mode .auth-page .form-container {
+     background: rgba(220, 188, 188, 0.9); /* Darker transparent bg */
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--text-color);
+}
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 16px;
+    color: var(--text-color);
+}
+
+button[type="submit"], .btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: var(--button-success);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+button[type="submit"]:hover, .btn:hover {
+    background: var(--button-hover);
+}
+.error-message {
+    color: #842029;
+    background-color: #f8d7da;
+    border: 1px solid #f5c2c7;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* --- 6. Homepage (Hero & Courses) --- */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, rgba(0,123,255,0.8), rgba(0,86,179,0.8));
+    color: white;
+    margin-bottom: 30px;
+}
+.dark-mode .hero {
+     background: linear-gradient(135deg, rgba(26, 188, 156, 0.8), rgba(0, 0, 0, 0.8));
+}
+.hero h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+/* Quote Styling */
+.hero .tagline {
+    font-size: 1.8em;
+    font-style: italic;
+    font-weight: 300;
+    margin-top: 20px;
+    margin-bottom: 5px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+    line-height: 1.3;
+}
+.hero .brand-slogan {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+.quote-form-header {
+    text-align: center;
+    font-style: italic;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.course-listing h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--text-color);
+    font-size: 2em;
+}
+.course-container {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 30px;
+    padding: 0 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-content: center;
+}
+.course-card {
+    background: var(--card-background);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+    width: 100%; 
+    transition: transform 0.3s;
+}
+.course-card:hover {
+    transform: translateY(-5px);
+}
+.course-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.course-card h3, .course-card p {
+    padding: 0 15px;
+}
+.course-card h3 {
+    margin-top: 15px;
+    color: var(--primary-color);
+}
+.course-card .btn {
+    display: block;
+    width: auto;
+    margin: 15px;
+    background: #ffc107; /* Kept yellow for strong contrast */
+    color: #333;
+}
+
+
+/* --- 7. Responsive Design --- */
+@media screen and (min-width: 600px) {
+    .course-card {
+        width: calc(50% - 15px); 
+    }
+}
+@media screen and (min-width: 1024px) {
+    .course-card {
+        width: calc(33.33% - 20px); 
+    }
+}
+
+
+/* --- 8. Footer --- */
+footer {
+    background: var(--footer-background);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+
+/* --- 9. Chatbot Styles --- */
+#chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+#chatbot-toggle {
+    background: #ffc107;
+    color: #333;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: background 0.3s;
+}
+#chatbot-window {
+    width: 300px;
+    height: 400px;
+    background: var(--card-background);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+    overflow: hidden;
+    color: var(--text-color);
+}
+.hidden {
+    display: none !important;
+}
+#chat-messages {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--border-color);
+}
+.bot-message, .user-message {
+    padding: 8px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+}
+.bot-message {
+    background: var(--background-color);
+    text-align: left;
+    margin-right: 30px;
+}
+.user-message {
+    background: var(--primary-color);
+    color: white;
+    text-align: right;
+    margin-left: auto;
+    max-width: 80%;
+}
+#chat-input-area {
+    display: flex;
+    border-top: 1px solid var(--border-color);
+}
+#chat-input {
+    padding: 10px;
+    border: none;
+    flex-grow: 1;
+    font-size: 1em;
+    background: var(--card-background);
+    color: var(--text-color);
+}
+#chat-send {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+#chat-send:hover {
+    background: var(--button-hover);
+}
+
